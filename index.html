@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A calm, offline-first Pomodoro focus timer with tasks, daily stats and generated ambient sound." />
+    <meta name="theme-color" content="#f5f1ea" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Pomodoro Zen</title>
+    <script>
+      // Apply the saved/forced theme before first paint to avoid a flash.
+      try {
+        var q = new URLSearchParams(location.search).get('theme');
+        var m = q === 'dark' || q === 'light' ? q : JSON.parse(localStorage.getItem('pomodoro-zen:mode') || 'null');
+        if (!m) m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.mode = m;
+        document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('pomodoro-zen:theme') || '"clay"');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
