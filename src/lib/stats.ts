@@ -75,3 +75,17 @@ export function formatMinutes(min: number): string {
   const m = min % 60;
   return m ? `${h}h ${m}m` : `${h}h`;
 }
+
+const csvCell = (v: string | number) => {
+  const s = String(v);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+/** Sessions as CSV (one row per focus block) for spreadsheets. */
+export function sessionsToCsv(sessions: Session[]): string {
+  const rows = [['date', 'finished_at', 'minutes', 'tasks']];
+  for (const s of [...sessions].sort((a, b) => a.at - b.at)) {
+    rows.push([dayKey(s.at), new Date(s.at).toISOString(), String(s.minutes), s.tasks.join('; ')]);
+  }
+  return rows.map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
+}

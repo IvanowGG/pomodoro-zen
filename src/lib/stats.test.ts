@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dailyTotals, dayKey, formatMinutes, streak, totals, type Session } from './stats';
+import { dailyTotals, dayKey, formatMinutes, sessionsToCsv, streak, totals, type Session } from './stats';
 
 const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h).getTime();
 const now = at(2026, 3, 10, 18);
@@ -54,5 +54,19 @@ describe('stats', () => {
     expect(formatMinutes(45)).toBe('45m');
     expect(formatMinutes(60)).toBe('1h');
     expect(formatMinutes(135)).toBe('2h 15m');
+  });
+});
+
+describe('sessionsToCsv', () => {
+  it('writes a header and one sorted, escaped row per session', () => {
+    const csv = sessionsToCsv([
+      { at: at(2026, 3, 10, 10), minutes: 25, tasks: ['Write "intro", then edit'] },
+      { at: at(2026, 3, 9, 9), minutes: 50, tasks: [] },
+    ]);
+    const lines = csv.trim().split('\n');
+    expect(lines[0]).toBe('date,finished_at,minutes,tasks');
+    expect(lines[1].startsWith('2026-03-09,')).toBe(true);
+    expect(lines[1].endsWith(',50,')).toBe(true);
+    expect(lines[2]).toContain('"Write ""intro"", then edit"');
   });
 });
