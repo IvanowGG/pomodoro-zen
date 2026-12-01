@@ -25,7 +25,7 @@ jobs:
       - name: Package
         run: cd dist && zip -r "../pomodoro-zen-${GITHUB_REF_NAME}.zip" .
       - name: Extract changelog section
-        run: awk -v tag="${GITHUB_REF_NAME#v}" '$0 ~ "^## \[" tag "\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+        run: awk -v h="## [${GITHUB_REF_NAME#v}]" 'index($0,h)==1{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
       - uses: softprops/action-gh-release@v2
         with:
           body_path: notes.md
