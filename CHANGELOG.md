@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Added
+- Export all focus sessions as CSV (date, finish time, minutes, tasks) from the Focus rhythm card.
+
+### Changed
+- Service worker cache renamed to `pomodoro-zen-v2`, so updated assets replace the old shell.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added
@@ -21,5 +29,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `?demo` sample data for trying the app.
 - CI (lint, svelte-check, Vitest, build), GitHub Pages deployment and tagged releases with a portable zip.
 
-[Unreleased]: https://github.com/OWNER/pomodoro-zen/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/OWNER/pomodoro-zen/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/OWNER/pomodoro-zen/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/OWNER/pomodoro-zen/releases/tag/v1.0.0

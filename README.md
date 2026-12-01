@@ -25,7 +25,7 @@
 - **Pomodoro cycles**: focus, short break and long break, with configurable lengths and a long break every *N* blocks. Skipping a focus block never earns a long break.
 - **Accurate timing**: the clock runs from wall time (`endsAt`), not by counting ticks, so it stays correct in background tabs and survives a page reload.
 - **Session tasks**: add tasks with a pomodoro estimate. Each finished focus block is credited to the first open task, and progress pips show spent against estimated blocks.
-- **Focus stats**: a 14-day bar chart of focus minutes with a dashed average line, plus today, current streak and all-time totals.
+- **Focus stats**: a 14-day bar chart of focus minutes with a dashed average line, plus today, current streak and all-time totals. Export every session as **CSV** for spreadsheets.
 - **Ambient sound generated live with the Web Audio API**: *Rain* (filtered pink noise), *Waves* (brown noise swelling with an LFO) and *Deep* (low-passed brown noise). No audio files are shipped, so there is no copyrighted audio.
 - **Chimes and notifications**: a soft synthesised bell plays at the end of each phase, and a system notification appears (permission is asked on the first Start).
 - **Themes**: three accent palettes (Clay, Sage, Dusk), light and dark modes, and an accent that shifts between focus and break.
@@ -148,13 +148,13 @@ npm run build     # production build to dist/
 npm run preview   # serve dist/ at http://localhost:4301/pomodoro-zen/
 ```
 
-There are 33 tests. They cover the timer state machine (pause and resume, cycle order, skip rules, auto-start, clamping), the stats maths (month boundaries, streak), task operations, the noise generators (bounded output, deterministic, brown smoother than pink), storage fallbacks, and mounting the `Tasks` component.
+There are 34 tests. They cover the timer state machine (pause and resume, cycle order, skip rules, auto-start, clamping), the stats maths (month boundaries, streak, CSV escaping), task operations, the noise generators (bounded output, deterministic, brown smoother than pink), storage fallbacks, and mounting the `Tasks` component.
 
 CI runs lint, type checking, tests and the build on every push. `pages.yml` deploys to GitHub Pages, and `release.yml` attaches a portable zip to every `v*` tag.
 
 ## Roadmap
 
-- [ ] Export / import stats as JSON or CSV
+- [ ] Import stats from CSV (export already works)
 - [ ] Weekly goal and heatmap calendar view
 - [ ] Per-task focus history
 - [ ] Optional ticking sound and custom chime choice
