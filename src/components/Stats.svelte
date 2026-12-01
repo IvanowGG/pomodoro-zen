@@ -71,7 +71,7 @@
   .avg { stroke: var(--muted); stroke-dasharray: 4 4; opacity: 0.5; }
   figcaption { margin-top: 6px; font-size: 0.75rem; color: var(--muted); }
   @media (max-width: 480px) {
-    dd { font-size: 1.25rem; }
+    dd { font-size: 1.1rem; white-space: nowrap; }
     .kpis div { padding: 10px; }
   }
 </style>

@@ -106,7 +106,7 @@
   .add:not(:disabled):hover { transform: translateY(-1px); }
   .add svg { width: 18px; height: 18px; }
   .empty { margin: 4px 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
   li {
     display: flex;
     align-items: center;

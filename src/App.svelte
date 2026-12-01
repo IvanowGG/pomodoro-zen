@@ -35,7 +35,12 @@
   const demo = params.has('demo');
 
   let settings = $state<Settings>(clampSettings(load('settings', DEFAULT_SETTINGS, isObject)));
-  let timer = $state<TimerState>(load('timer', initialState(DEFAULT_SETTINGS), isObject));
+  let timer = $state<TimerState>(
+    params.get('demo') === 'running'
+      ? // a focus block 9 minutes in, two blocks done in this cycle
+        { ...start(initialState(DEFAULT_SETTINGS), Date.now() - 9 * 60_000), completed: 2 }
+      : load('timer', initialState(DEFAULT_SETTINGS), isObject),
+  );
   let tasks = $state<Task[]>(demo ? demoTasks() : load('tasks', [], isArray));
   let sessions = $state<Session[]>(demo ? demoSessions(Date.now()) : load('sessions', [], isArray));
   let theme = $state<Theme>(load('theme', 'clay'));
@@ -359,9 +364,10 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 20px;
     align-items: start;
+    align-content: start;
     flex: 1;
   }
-  .side { display: grid; gap: 20px; }
+  .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
 
   .timer {
     padding: 22px 24px 24px;
@@ -510,7 +516,7 @@
   @keyframes rise { from { opacity: 0; transform: translate(-50%, 12px); } }
 
   @media (max-width: 860px) {
-    main { grid-template-columns: 1fr; }
+    main { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 480px) {
     .shell { padding: 14px 16px 24px; gap: 14px; }
@@ -519,5 +525,7 @@
     .timer { padding: 16px 14px 18px; }
     .phases button { padding: 7px 11px; font-size: 0.84rem; }
     .vol input { width: 90px; }
+    .amb-label { display: none; }
+    .seg button { padding: 6px 10px; }
   }
 </style>
