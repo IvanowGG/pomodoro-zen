@@ -6,15 +6,15 @@
 
 **A calm, offline-first Pomodoro timer with session tasks, daily focus stats and generated ambient sound.**
 
-[![CI](https://github.com/OWNER/pomodoro-zen/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/pomodoro-zen/actions/workflows/ci.yml)
-[![Pages](https://github.com/OWNER/pomodoro-zen/actions/workflows/pages.yml/badge.svg)](https://OWNER.github.io/pomodoro-zen/)
-[![Release](https://img.shields.io/github/v/release/OWNER/pomodoro-zen?sort=semver)](https://github.com/OWNER/pomodoro-zen/releases)
+[![CI](https://github.com/IvanowGG/pomodoro-zen/actions/workflows/ci.yml/badge.svg)](https://github.com/IvanowGG/pomodoro-zen/actions/workflows/ci.yml)
+[![Pages](https://github.com/IvanowGG/pomodoro-zen/actions/workflows/pages.yml/badge.svg)](https://ivanowgg.github.io/pomodoro-zen/)
+[![Release](https://img.shields.io/github/v/release/IvanowGG/pomodoro-zen?sort=semver)](https://github.com/IvanowGG/pomodoro-zen/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Svelte 5](https://img.shields.io/badge/Svelte-5-ff3e00?logo=svelte&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 
-[**Open the app →**](https://OWNER.github.io/pomodoro-zen/)
+[**Open the app →**](https://ivanowgg.github.io/pomodoro-zen/)
 
 <img src="docs/screenshots/home-light.png" alt="Pomodoro Zen in light mode with tasks and a 14-day focus chart" width="900" />
 
@@ -44,8 +44,8 @@ npm run dev          # http://localhost:5173
 
 | Way | How |
 | --- | --- |
-| **Use it online** | Open `https://OWNER.github.io/pomodoro-zen/` and choose *Install app* in the address bar to get a standalone, offline window. |
-| **Release zip** | Download `pomodoro-zen-vX.Y.Z.zip` from [Releases](https://github.com/OWNER/pomodoro-zen/releases), unzip it, and serve the folder with any static server (`npx serve .`). It is built with relative paths, so any folder works. |
+| **Use it online** | Open `https://ivanowgg.github.io/pomodoro-zen/` and choose *Install app* in the address bar to get a standalone, offline window. |
+| **Release zip** | Download `pomodoro-zen-vX.Y.Z.zip` from [Releases](https://github.com/IvanowGG/pomodoro-zen/releases), unzip it, and serve the folder with any static server (`npx serve .`). It is built with relative paths, so any folder works. |
 | **From source** | `npm install && npm run build`. The static site is written to `dist/`. |
 | **Your own GitHub Pages** | Fork the repo and set *Settings → Pages → Source* to **GitHub Actions**. `pages.yml` builds with your repository name as the base path. |
 
