@@ -1,6 +1,6 @@
 // Offline support: precache the app shell, then serve same-origin GETs
 // stale-while-revalidate so the timer opens instantly with no network.
-const CACHE = 'pomodoro-zen-v1';
+const CACHE = 'pomodoro-zen-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png'];
 
 self.addEventListener('install', (event) => {

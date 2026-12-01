@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { dailyTotals, formatMinutes, streak, totals, type Session } from '../lib/stats';
+  import { dailyTotals, dayKey, formatMinutes, sessionsToCsv, streak, totals, type Session } from '../lib/stats';
 
   let { sessions, now }: { sessions: Session[]; now: number } = $props();
 
@@ -17,6 +17,15 @@
   const gap = 6;
   const bw = $derived((W - gap * (days.length - 1)) / days.length);
   const y = (m: number) => H - PAD - (m / max) * (H - PAD - 8);
+
+  function exportCsv() {
+    const url = URL.createObjectURL(new Blob([sessionsToCsv(sessions)], { type: 'text/csv' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `focus-sessions-${dayKey(Date.now())}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 </script>
 
 <section class="card stats" aria-labelledby="stats-h">
@@ -46,7 +55,10 @@
         </g>
       {/each}
     </svg>
-    <figcaption>Dashed line: 14-day average ({formatMinutes(avg)} / day)</figcaption>
+    <figcaption>
+      <span>Dashed line: 14-day average ({formatMinutes(avg)} / day)</span>
+      <button class="export" onclick={exportCsv} disabled={!sessions.length}>Export CSV</button>
+    </figcaption>
   </figure>
 </section>
 
@@ -69,7 +81,10 @@
   rect.zero { fill: var(--track); }
   text { font-size: 10px; fill: var(--muted); font-family: var(--font-ui); }
   .avg { stroke: var(--muted); stroke-dasharray: 4 4; opacity: 0.5; }
-  figcaption { margin-top: 6px; font-size: 0.75rem; color: var(--muted); }
+  figcaption { margin-top: 6px; font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .export { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 8px; padding: 4px 10px; font-size: 0.75rem; transition: color 0.2s, border-color 0.2s; }
+  .export:hover:not(:disabled) { color: var(--text); border-color: var(--muted); }
+  .export:disabled { opacity: 0.4; cursor: default; }
   @media (max-width: 480px) {
     dd { font-size: 1.1rem; white-space: nowrap; }
     .kpis div { padding: 10px; }
